@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0d">
+  <title>MHP Universe | دنیای سینما</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="MHP Universe"><span class="brand-mark">M</span><span class="brand-name">MHP <b>UNIVERSE</b><small>YOUR CINEMA WORLD</small></span></a>
+    <nav class="main-nav">
+      <a class="active" href="#home">خانه</a><a href="#movies">فیلم‌ها</a><a href="#series">سریال‌ها</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="جستجو">⌕</button>
+      <button class="admin-open" id="openAdmin">پنل مدیریت <span>↗</span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-backdrop"></div>
+      <div class="hero-content">
+        <div class="hero-kicker"><i></i> تجربه‌ای فراتر از تماشا</div>
+        <h1>دنیای داستان‌ها<br><em>اینجا آغاز می‌شود.</em></h1>
+        <p>به مجموعه‌ای از فیلم‌ها و سریال‌ها خوش آمدی؛ انتخاب کن، کشف کن و لذت ببر.</p>
+        <div class="hero-actions"><a href="#movies" class="primary-btn">کشف آثار <span>←</span></a><a href="#series" class="ghost-btn">مشاهده سریال‌ها</a></div>
+        <div class="hero-stats"><div><strong id="heroMovieCount">۰</strong><span>فیلم</span></div><div><strong id="heroSeriesCount">۰</strong><span>سریال</span></div><div><strong>4K</strong><span>حس سینما</span></div></div>
+      </div>
+      <div class="hero-side-note">MHP / CINEMA COLLECTION</div>
+      <div class="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
+    </section>
+
+    <section class="content-section" id="movies">
+      <div class="section-head"><div><span class="section-overline">HANDPICKED FOR YOU</span><h2>فیلم‌های <i>منتخب</i></h2><p>ماجراجویی بعدی‌ات را پیدا کن.</p></div><span class="section-count" id="movieCount">۰ عنوان</span></div>
+      <div class="search-row hidden" id="searchRow"><input id="searchInput" type="search" placeholder="نام فیلم یا سریال را جستجو کن..."><button id="clearSearch">پاک کردن</button></div>
+      <div class="poster-grid" id="movieGrid"></div>
+      <div class="empty-state hidden" id="movieEmpty"><span>✦</span><h3>هنوز فیلمی اضافه نشده</h3><p>از پنل مدیریت اولین فیلم را اضافه کن.</p></div>
+    </section>
+
+    <section class="content-section series-section" id="series">
+      <div class="section-head"><div><span class="section-overline">BINGE-WORTHY STORIES</span><h2>جهان <i>سریال‌ها</i></h2><p>داستان‌هایی که تمام نمی‌شوند.</p></div><span class="section-count" id="seriesCount">۰ عنوان</span></div>
+      <div class="poster-grid" id="seriesGrid"></div>
+      <div class="empty-state hidden" id="seriesEmpty"><span>✦</span><h3>هنوز سریالی اضافه نشده</h3><p>سریال‌ها بعد از ثبت در این قسمت نمایش داده می‌شوند.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="brand"><span class="brand-mark">M</span><span class="brand-name">MHP <b>UNIVERSE</b><small>YOUR CINEMA WORLD</small></span></div><p>دنیای فیلم و سریال، با انتخاب تو کامل می‌شود.</p><span class="footer-line">© MHP UNIVERSE</span></footer>
+
+  <!-- Admin login -->
+  <div class="overlay" id="loginOverlay">
+    <section class="login-card dialog-card">
+      <button class="close-btn" data-close="loginOverlay">×</button>
+      <div class="dialog-symbol">M</div><span class="section-overline">RESTRICTED ACCESS</span><h2>ورود به مدیریت</h2><p>برای ادامه، رمز عبور مدیریت را وارد کن.</p>
+      <input type="password" id="adminPassword" placeholder="رمز عبور" autocomplete="current-password">
+      <button class="primary-btn wide" id="loginBtn">ورود به پنل <span>←</span></button><div class="form-error" id="loginError"></div>
+    </section>
+  </div>
+
+  <!-- Admin dashboard -->
+  <div class="overlay admin-overlay" id="adminOverlay">
+    <section class="admin-dashboard">
+      <aside class="admin-sidebar">
+        <div class="sidebar-brand"><span class="brand-mark">M</span><div>MHP <b>ADMIN</b><small>CONTROL CENTER</small></div></div>
+        <div class="sidebar-label">مدیریت سایت</div>
+        <button class="side-link selected" data-admin-view="overview"><span>◈</span> نمای کلی</button>
+        <button class="side-link" data-admin-view="add"><span>＋</span> افزودن محتوا</button>
+        <button class="side-link" data-admin-view="library"><span>▤</span> کتابخانه محتوا</button>
+        <div class="sidebar-bottom"><span class="status-dot"></span> سیستم آماده است<button id="logoutBtn">خروج از پنل</button></div>
+      </aside>
+      <div class="admin-main">
+        <div class="admin-top"><div><span class="section-overline">MHP UNIVERSE / DASHBOARD</span><h2 id="adminPageTitle">نمای کلی</h2></div><div class="admin-top-right"><span class="admin-role" id="adminRoleLabel"></span><button class="close-dashboard" id="closeAdmin">بستن ×</button></div></div>
+        <div class="admin-view" id="overviewView">
+          <div class="welcome-banner"><div><span class="section-overline">WELCOME BACK</span><h3>مدیریت دنیای سینما</h3><p>محتوا را اضافه کن و کتابخانه‌ات را به‌روز نگه دار.</p></div><div class="welcome-art">M<span>+</span></div></div>
+          <div class="stat-grid"><div class="stat-card"><span>تعداد فیلم‌ها</span><strong id="statMovies">۰</strong><small>عنوان ثبت‌شده</small></div><div class="stat-card"><span>تعداد سریال‌ها</span><strong id="statSeries">۰</strong><small>مجموعه ثبت‌شده</small></div><div class="stat-card"><span>تعداد قسمت‌ها</span><strong id="statEpisodes">۰</strong><small>قسمت ثبت‌شده</small></div></div>
+          <div class="quick-panel"><div class="panel-heading"><div><span class="section-overline">QUICK ACTION</span><h3>شروع سریع</h3></div></div><div class="quick-actions"><button data-jump="add" data-type="movie"><b>＋</b><span>افزودن فیلم</span><small>ثبت یک فیلم جدید</small></button><button data-jump="add" data-type="series"><b>▣</b><span>ساخت سریال</span><small>ایجاد مجموعه جدید</small></button><button data-jump="add" data-type="episode"><b>▤</b><span>افزودن قسمت</span><small>ثبت فصل و قسمت</small></button></div></div>
+        </div>
+        <div class="admin-view hidden" id="addView">
+          <div class="form-layout">
+            <div class="editor-panel">
+              <div class="panel-heading"><div><span class="section-overline">CONTENT EDITOR</span><h3 id="editorHeading">افزودن محتوای جدید</h3></div><span class="step-chip">NEW ITEM</span></div>
+              <div class="field"><label>نوع محتوا</label><div class="type-switch" id="typeSwitch"><button class="chosen" data-type="movie">فیلم</button><button data-type="series">سریال</button><button data-type="episode">قسمت سریال</button></div></div>
+              <div class="field hidden" id="parentSeriesField"><label for="parentSeries">انتخاب سریال</label><select id="parentSeries"></select></div>
+              <div class="field" id="titleField"><label for="itemTitle">نام فیلم / سریال</label><input id="itemTitle" placeholder="مثلاً نام اثر"></div>
+              <div class="two-fields" id="metaFields"><div class="field"><label for="itemYear">سال انتشار</label><input id="itemYear" type="number" placeholder="2026"></div><div class="field"><label for="itemGenre">ژانر</label><input id="itemGenre" placeholder="درام، اکشن..."></div></div>
+              <div class="two-fields hidden" id="episodeFields"><div class="field"><label for="seasonNo">شماره فصل</label><input id="seasonNo" type="number" min="1" value="1"></div><div class="field"><label for="episodeNo">شماره قسمت</label><input id="episodeNo" type="number" min="1" value="1"></div></div>
+              <div class="field hidden" id="episodeNameField"><label for="episodeName">عنوان قسمت (اختیاری)</label><input id="episodeName" placeholder="مثلاً زمستان نزدیک است"></div>
+              <div class="field" id="descriptionField"><label for="itemDescription">معرفی و توضیحات</label><textarea id="itemDescription" rows="4" placeholder="خلاصه‌ای از داستان..."></textarea></div>
+              <div class="upload-grid" id="uploadFields">
+                <label class="upload-box" id="posterUpload"><span class="upload-icon">▧</span><b>پوستر اثر</b><small>انتخاب تصویر از کامپیوتر</small><input id="posterFile" type="file" accept="image/*"><em id="posterFileName">هنوز فایلی انتخاب نشده</em></label>
+                <label class="upload-box" id="videoUpload"><span class="upload-icon">▶</span><b>فایل ویدیو</b><small>انتخاب فایل ویدیویی</small><input id="videoFile" type="file" accept="video/*"><em id="videoFileName">هنوز فایلی انتخاب نشده</em></label>
+              </div>
+              <div class="editor-actions"><button class="primary-btn" id="saveContent">ذخیره محتوا <span>←</span></button><button class="subtle-btn hidden" id="cancelEdit">لغو ویرایش</button></div><div class="form-success" id="saveMessage"></div>
+            </div>
+            <aside class="editor-help"><div class="help-icon">✦</div><h3>راهنمای افزودن</h3><p>برای ساخت سریال، ابتدا اطلاعات خود سریال و پوستر آن را ثبت کن.</p><p>سپس از بخش «قسمت سریال»، فصل و شماره قسمت را انتخاب و ویدیوی همان قسمت را بارگذاری کن.</p><div class="help-rule"></div><strong>نکته مهم</strong><small>هر قسمت یک فایل ویدیویی جداگانه دارد. با کلیک روی کارت سریال، کاربران ابتدا فصل و قسمت را انتخاب می‌کنند.</small></aside>
+          </div>
+        </div>
+        <div class="admin-view hidden" id="libraryView">
+          <div class="library-toolbar"><div><span class="section-overline">YOUR COLLECTION</span><h3>تمام محتوا</h3></div><input id="librarySearch" placeholder="جستجو در کتابخانه..."></div>
+          <div class="library-list" id="libraryList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Series details -->
+  <div class="overlay" id="seriesOverlay">
+    <section class="series-dialog dialog-card"><button class="close-btn" data-close="seriesOverlay">×</button><div id="seriesHero"></div><div class="season-picker"><div><span class="section-overline">CHOOSE YOUR CHAPTER</span><h3>انتخاب فصل</h3></div><div id="seasonTabs" class="season-tabs"></div></div><div class="episodes-heading"><h3>قسمت‌ها</h3><span id="episodeTotal"></span></div><div class="episode-grid" id="episodeGrid"></div></section>
+  </div>
+
+  <!-- Video player -->
+  <div class="overlay player-overlay" id="playerOverlay"><section class="player-dialog"><button class="close-btn" data-close="playerOverlay">×</button><div class="player-heading"><span class="section-overline">NOW PLAYING</span><h2 id="playerTitle">در حال پخش</h2></div><video id="videoPlayer" controls playsinline></video><div class="player-bottom"><span>برای بهترین تجربه، حالت تمام‌صفحه را فعال کن.</span><a id="downloadLink" class="ghost-btn" download>دانلود ویدیو ↓</a></div></section></div>
+  <script src="script.js"></script>
+</body>
+</html>
